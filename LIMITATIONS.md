@@ -23,5 +23,6 @@ Known platform limits of `react-native-audio-observer`. See `docs/DESIGN.md` for
 ## Both platforms
 
 - The module does not say **which app** is playing or calling, and does not distinguish GSM from VoIP calls.
+- **An outgoing call is `connected` as soon as it is dialed**, not when the other side answers. Support for apps that hold [`READ_PRECISE_PHONE_STATE`](https://developer.android.com/reference/android/Manifest.permission#READ_PRECISE_PHONE_STATE) (dialers, carrier apps, IMS apps) can be added on request.
 - **`audioRoute` names only `bluetooth`, `wired` and `speaker`.** Any other output, such as AirPlay or HDMI, is reported as `unknown`.
 - **`audioRoute` reports device types, not single devices.** Switching between two Bluetooth devices keeps the same route, so no new event is sent.
